@@ -1,0 +1,3 @@
+# Solo hace falta si se despliega desde un repositorio de Git.
+[build]
+  publish = "juego"

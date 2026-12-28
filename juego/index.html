@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2350">
+<title>Lluviaformas</title>
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="description" content="Coloca las formas que caen y despeja el cielo.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="inicio">
+  <h1>Lluviaformas</h1>
+  <p>Coloca las formas que caen y despeja el cielo.</p>
+  <div id="modos" role="group" aria-label="Dificultad"></div>
+  <p id="detalle" role="status"></p>
+  <button id="jugar">Jugar</button>
+  <p id="record"></p>
+  <ul id="reglas">
+    <li><b>Junta 4 iguales</b> que se toquen por los lados.</li>
+    <li><b>Llena una fila</b> entera con cualquier forma.</li>
+    <li>Las <b>rocas</b> se rompen con un grupo al lado o llenando su fila.</li>
+  </ul>
+  <p class="ayuda">Con el dedo: desliza para mover, toca para girar y desliza rápido hacia abajo para soltar.<br>Con teclado: flechas para mover y girar, espacio para soltar y P para la pausa.</p>
+  <footer>
+    <button id="instalar" hidden>Instalar como app</button>
+    <a id="novela" target="_blank" rel="noopener" hidden></a>
+  </footer>
+</main>
+<main id="juego" hidden>
+  <header>
+    <button id="volver">Salir</button>
+    <h2 id="titulo"></h2>
+    <div class="controles">
+      <button id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button id="musica" aria-label="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+      <button id="sonido" aria-label="Efectos de sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
+    </div>
+  </header>
+  <section id="marcador">
+    <div class="dato"><b id="puntos"></b><span>puntos</span></div>
+    <div class="dato"><b id="falta"></b><span>para la etapa <i id="proxima"></i></span></div>
+    <div class="dato"><b id="vientos"></b><span>vientos</span></div>
+    <div class="dato"><div id="siguiente" role="img" aria-label="Pieza siguiente"></div><span>siguiente</span></div>
+  </section>
+  <div id="tablero" aria-label="Tablero de juego"><div id="casillas"></div><div id="piezas"></div></div>
+  <p id="aviso" role="status"></p>
+  <div id="mandos">
+    <button data-hace="izquierda" aria-label="Izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button data-hace="gira" aria-label="Girar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-5M18 3v5h-5"/></svg></button>
+    <button data-hace="suelta" aria-label="Soltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M6 20h12"/></svg></button>
+    <button data-hace="derecha" aria-label="Derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</main>
+<dialog id="final"><h2></h2><p></p><div class="botones"></div></dialog>
+<dialog id="aviso-instalar" aria-labelledby="instalar-titulo">
+  <img src="img/icono-192.png" alt="" width="84" height="84">
+  <h2 id="instalar-titulo">Llévate Lluviaformas</h2>
+  <ul>
+    <li>Gratis, sin compras</li>
+    <li>Sin anuncios que interrumpan</li>
+    <li>Funciona sin conexión</li>
+    <li>No recoge tus datos</li>
+    <li>Tuyo para siempre</li>
+  </ul>
+  <p id="instalar-pasos"></p>
+  <div class="botones"><button id="instalar-si">Instalar</button><button id="instalar-no" class="suave">Ahora no</button></div>
+</dialog>
+<script type="module" src="juego.js"></script>
+<script type="module" src="pie.js"></script>
+</body>
+</html>
